@@ -49,10 +49,17 @@ if ($group_id) {
     <div class="dash2">
         <h2>My Assigned Tasks</h2>
 
+        <?php if (isset($_GET['success'])): ?>
+            <p class="success"><?= htmlspecialchars($_GET['success']) ?></p>
+        <?php elseif (isset($_GET['error'])): ?>
+            <p class="error"><?= htmlspecialchars($_GET['error']) ?></p>
+        <?php endif; ?>
+
         <?php if (!empty($tasks)): ?>
         <table>
             <tr>
                 <th>Title</th>
+                <th>Description</th>
                 <th>Subject</th>
                 <th>Due Date</th>
                 <th>Submission</th>
@@ -62,8 +69,9 @@ if ($group_id) {
             <?php foreach ($tasks as $task): ?>
             <tr>
                 <td><?= htmlspecialchars($task['title']) ?></td>
-                <td><?= htmlspecialchars($task['subject']) ?></td>
-                <td><?= htmlspecialchars($task['due_date']) ?></td>
+                <td><?= htmlspecialchars($task['description'] ?? '') ?></td>
+                <td><?= htmlspecialchars($task['subject'] ?? '') ?></td>
+                <td><?= htmlspecialchars($task['due_date'] ?? '') ?></td>
                 <td>
                     <?php if ($task['submitted_file']): ?>
                         <a href="<?= htmlspecialchars($task['submitted_file']) ?>" target="_blank">View Submission</a>
@@ -80,9 +88,9 @@ if ($group_id) {
                 </td>
                 <td>
                     <?php if (!$task['submitted_file']): ?>
-                        <form action="upload_task.php" method="POST" enctype="multipart/form-data" onsubmit="return validateForm()">
-                            <input type="hidden" name="task_id" value="<?= $task['id'] ?>">
-                            <input type="file" name="task_file" id="task_file" accept="application/pdf" required>
+                        <form action="upload_task.php" method="POST" enctype="multipart/form-data" onsubmit="return validateForm(this)">
+                            <input type="hidden" name="task_id" value="<?= (int)$task['id'] ?>">
+                            <input type="file" name="task_file" accept="application/pdf" required>
                             <button type="submit">Upload</button>
                         </form>
                     <?php else: ?>
@@ -101,12 +109,12 @@ if ($group_id) {
         <p>&copy; 2025 StudyPlanner. All Rights Reserved.</p>
     </footer>
     <script>
-        function validateForm() {
-            var fileInput = document.getElementById("task_file");
-            var filePath = fileInput.value;
+        function validateForm(form) {
+            var fileInput = form.querySelector('input[type="file"]');
+            var filePath = fileInput ? fileInput.value : '';
             var allowedExtensions = /(\.pdf)$/i;
 
-            if (fileInput.files.length === 0) {
+            if (!fileInput || fileInput.files.length === 0) {
                 alert("Please upload a PDF file before submitting.");
                 return false; // Prevent form submission
             }

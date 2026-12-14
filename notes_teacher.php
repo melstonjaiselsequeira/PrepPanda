@@ -104,7 +104,7 @@ $result = $stmt->get_result();
                     <tr>
                         <td><?= htmlspecialchars($row['title']); ?></td>
                         <td><?= htmlspecialchars($row['description']); ?></td>
-                        <td><?= date("d M Y, H:i A", strtotime($row['uploaded_at'])); ?></td>
+                        <td><?= date("d M Y, h:i A", strtotime($row['uploaded_at'])); ?></td>
                         <td><a href="<?= htmlspecialchars($row['file_path']); ?>" target="_blank" download>Download</a></td>
                         <td>
                             <a href="notes_teacher.php?delete_id=<?= $row['id']; ?>" onclick="return confirm('Are you sure you want to delete this note?');">Delete</a>

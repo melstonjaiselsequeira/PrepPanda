@@ -49,7 +49,7 @@ if ($group) {
                 <?php while ($row = $result->fetch_assoc()) : ?>
                     <tr>
                         <td><?= htmlspecialchars($row['title']); ?></td>
-                        <td><?= date("d M Y, H:i A", strtotime($row['uploaded_at'])); ?></td>
+                        <td><?= date("d M Y, h:i A", strtotime($row['uploaded_at'])); ?></td>
                         <td><a href="<?= htmlspecialchars($row['file_path']); ?>" target="_blank" download>Download</a></td>
                     </tr>
                 <?php endwhile; ?>

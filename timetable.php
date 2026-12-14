@@ -29,6 +29,12 @@ $result = $stmt->get_result();
     <div class="dashboard">
         <h2>My Timetable</h2>
 
+        <?php if (isset($_GET['success'])): ?>
+            <p class="success"><?= htmlspecialchars($_GET['success']) ?></p>
+        <?php elseif (isset($_GET['error'])): ?>
+            <p class="error"><?= htmlspecialchars($_GET['error']) ?></p>
+        <?php endif; ?>
+
         <!-- Add New Schedule Form -->
         <form action="add_timetable.php" method="POST">
             <input type="hidden" name="student_id" value="<?= $student_id ?>">
@@ -60,13 +66,13 @@ $result = $stmt->get_result();
                 </tr>
                 <?php while ($row = $result->fetch_assoc()): ?>
                 <tr>
-                    <td><?= $row['day'] ?></td>
-                    <td><?= $row['subject'] ?></td>
-                    <td><?= $row['start_time'] ?></td>
-                    <td><?= $row['end_time'] ?></td>
+                    <td><?= htmlspecialchars($row['day']) ?></td>
+                    <td><?= htmlspecialchars($row['subject']) ?></td>
+                    <td><?= htmlspecialchars($row['start_time']) ?></td>
+                    <td><?= htmlspecialchars($row['end_time']) ?></td>
                     <td>
-                        <a href="edit_timetable.php?id=<?= $row['id'] ?>" class="btn">Edit</a>
-                        <a href="delete_timetable.php?id=<?= $row['id'] ?>" class="btn delete-btn" onclick="return confirm('Are you sure?')">Delete</a>
+                        <a href="edit_timetable.php?id=<?= (int)$row['id'] ?>" class="btn">Edit</a>
+                        <a href="delete_timetable.php?id=<?= (int)$row['id'] ?>" class="btn delete-btn" onclick="return confirm('Are you sure?')">Delete</a>
                     </td>
                 </tr>
                 <?php endwhile; ?>

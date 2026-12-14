@@ -131,7 +131,7 @@ $user = $result->fetch_assoc();
         <button type="submit" class="save-btn">Save</button>
     </form>
     <button onclick="window.location.href='logout.php'" class="logout-btn">Logout</button>
-    <button onclick="window.history.back()" class="close-btn">x</button>
+    <button onclick="window.location.href='<?= (($_SESSION['role'] ?? '') === 'teacher') ? 'dashboard_teacher.php' : 'dashboard_student.php' ?>'" class="close-btn" title="Back to Dashboard">x</button>
     
 </div>
 

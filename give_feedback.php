@@ -8,12 +8,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit();
     }
 
-    $submission_id = $_POST['submission_id']; // Get submission ID from form
-    $feedback = trim($_POST['feedback']);
+    $teacher_id = (int)$_SESSION['user_id'];
+    $submission_id = (int)($_POST['submission_id'] ?? 0); // Get submission ID from form
+    $feedback = trim($_POST['feedback'] ?? '');
 
-    // Ensure task submission exists before updating
-    $check_stmt = $conn->prepare("SELECT id FROM task_submissions WHERE id = ?");
-    $check_stmt->bind_param("i", $submission_id);
+    // Ensure task submission exists and belongs to a task owned by this teacher
+    $check_stmt = $conn->prepare("
+        SELECT ts.id
+        FROM task_submissions ts
+        JOIN tasks t ON ts.task_id = t.id
+        WHERE ts.id = ? AND t.teacher_id = ?
+    ");
+    $check_stmt->bind_param("ii", $submission_id, $teacher_id);
     $check_stmt->execute();
     $check_stmt->store_result();
 
@@ -30,8 +36,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit();
         }
     } else {
-        // If no submission exists, prevent feedback submission
-        header("Location: tasks_teacher.php?error=No submission found.");
+        // If no submission exists or unauthorized, prevent feedback submission
+        header("Location: tasks_teacher.php?error=Submission not found or unauthorized.");
         exit();
     }
 

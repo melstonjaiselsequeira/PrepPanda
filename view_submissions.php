@@ -33,16 +33,23 @@ if ($group_id) {
 
 // Handle feedback submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submission_id'], $_POST['feedback'])) {
-    $submission_id = $_POST['submission_id'];
-    $feedback = $_POST['feedback'];
+    $submission_id = (int)$_POST['submission_id'];
+    $feedback = trim($_POST['feedback']);
 
-    $feedback_query = $conn->prepare("UPDATE task_submissions SET feedback = ? WHERE id = ?");
-    $feedback_query->bind_param("si", $feedback, $submission_id);
-    
-    if ($feedback_query->execute()) {
-        header("Location: view_submissions.php?task_id=$task_id&success=Feedback submitted.");
+    $feedback_query = $conn->prepare("
+        UPDATE task_submissions ts
+        JOIN tasks t ON ts.task_id = t.id
+        SET ts.feedback = ?
+        WHERE ts.id = ? AND t.teacher_id = ?
+    ");
+    $feedback_query->bind_param("sii", $feedback, $submission_id, $teacher_id);
+
+    if ($feedback_query->execute() && $feedback_query->affected_rows >= 0) {
+        header("Location: view_submissions.php?task_id=" . (int)$task_id . "&success=Feedback submitted.");
+        exit();
     } else {
-        header("Location: view_submissions.php?task_id=$task_id&error=Failed to submit feedback.");
+        header("Location: view_submissions.php?task_id=" . (int)$task_id . "&error=Failed to submit feedback.");
+        exit();
     }
 }
 ?>
@@ -65,7 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submission_id'], $_PO
 
                     <form action="view_submissions.php?task_id=<?= $task_id ?>" method="POST">
                         <input type="hidden" name="submission_id" value="<?= $submission['id'] ?>">
-                        <textarea name="feedback" placeholder="Enter feedback..." required><?= htmlspecialchars($submission['feedback']) ?></textarea>
+                        <textarea name="feedback" placeholder="Enter feedback..." required><?= htmlspecialchars($submission['feedback'] ?? '') ?></textarea>
                         <button type="submit">Submit Feedback</button>
                     </form>
                 </li>

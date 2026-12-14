@@ -47,6 +47,13 @@ $tasks_result = $tasks_stmt->get_result();
 
     <div class="dash2">
         <h2>Assign New Task</h2>
+
+        <?php if (isset($_GET['success'])): ?>
+            <p class="success"><?= htmlspecialchars($_GET['success']) ?></p>
+        <?php elseif (isset($_GET['error'])): ?>
+            <p class="error"><?= htmlspecialchars($_GET['error']) ?></p>
+        <?php endif; ?>
+
         <form action="process_task.php" method="POST">
             <input type="hidden" name="group_id" value="<?= $group_id ?>">
 
@@ -122,8 +129,9 @@ $tasks_result = $tasks_stmt->get_result();
                     <?php endif; ?>
                 </td>
                 <td>
-                    <form action="delete_task.php" method="POST">
-                        <input type="hidden" name="task_id" value="<?= $task['id'] ?>">
+                    <a href="edit_task.php?task_id=<?= (int)$task['id'] ?>" class="btn">Edit</a>
+                    <form action="delete_task.php" method="POST" style="margin-top:8px;">
+                        <input type="hidden" name="task_id" value="<?= (int)$task['id'] ?>">
                         <button type="submit" onclick="return confirm('Are you sure you want to delete this task?');">Delete</button>
                     </form>
                 </td>

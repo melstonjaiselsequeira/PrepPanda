@@ -12,25 +12,32 @@ if (!isset($_GET["task_id"])) {
     exit();
 }
 
-$task_id = $_GET["task_id"];
-$query = "SELECT * FROM tasks WHERE id = ?";
+$teacher_id = (int)$_SESSION['user_id'];
+$task_id = (int)$_GET["task_id"];
+$query = "SELECT * FROM tasks WHERE id = ? AND teacher_id = ?";
 $stmt = $conn->prepare($query);
-$stmt->bind_param("i", $task_id);
+$stmt->bind_param("ii", $task_id, $teacher_id);
 $stmt->execute();
 $result = $stmt->get_result();
 $task = $result->fetch_assoc();
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $title = $_POST["title"];
-    $description = $_POST["description"];
-    $due_date = $_POST["due_date"];
+if (!$task) {
+    header("Location: tasks_teacher.php?error=Task not found or unauthorized.");
+    exit();
+}
 
-    $updateQuery = "UPDATE tasks SET title = ?, description = ?, due_date = ? WHERE id = ?";
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $title = trim($_POST["title"] ?? '');
+    $description = trim($_POST["description"] ?? '');
+    $due_date = $_POST["due_date"] ?? '';
+
+    $updateQuery = "UPDATE tasks SET title = ?, description = ?, due_date = ? WHERE id = ? AND teacher_id = ?";
     $stmt = $conn->prepare($updateQuery);
-    $stmt->bind_param("sssi", $title, $description, $due_date, $task_id);
+    $stmt->bind_param("sssii", $title, $description, $due_date, $task_id, $teacher_id);
 
     if ($stmt->execute()) {
         header("Location: tasks_teacher.php?success=Task updated.");
+        exit();
     } else {
         echo "Error updating task.";
     }

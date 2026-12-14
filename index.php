@@ -70,7 +70,6 @@
             align-items: center;
             justify-content: center;
             height: 100vh;
-            background: url('assets/images/hero-bg.jpg') no-repeat center center/cover;
             animation: fadeIn 2s ease-in;
         }
         .hero-content {
@@ -115,7 +114,7 @@
 </head>
 <body>
     <header>
-        <div class="logo"><img src="assets/images/logo.png" alt="Study Planner Logo">
+        <div class="logo"><img src="assets/images/Logo.png" alt="Study Planner Logo">
         <h1>Prep Panda</h1></div>
         <nav>
             <a href="#features">Features</a>

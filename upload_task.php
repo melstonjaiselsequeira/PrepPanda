@@ -36,13 +36,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     // Step 3: Handle File Upload
+    if (!isset($_FILES["task_file"]) || $_FILES["task_file"]["error"] !== UPLOAD_ERR_OK) {
+        header("Location: tasks_student.php?error=Please select a valid PDF file to upload.");
+        exit();
+    }
+
+    // Prevent duplicate submissions for the same task
+    $dup_check = $conn->prepare("SELECT id FROM task_submissions WHERE task_id = ? AND student_id = ? LIMIT 1");
+    $dup_check->bind_param("ii", $task_id, $student_id);
+    $dup_check->execute();
+    if ($dup_check->get_result()->num_rows > 0) {
+        header("Location: tasks_student.php?error=You have already submitted this task.");
+        exit();
+    }
+    $dup_check->close();
+
     $target_dir = "uploads/";
     $file_name = basename($_FILES["task_file"]["name"]);
     $target_file = $target_dir . time() . "_" . $file_name;
     $file_type = strtolower(pathinfo($target_file, PATHINFO_EXTENSION));
+    $mime_type = function_exists('mime_content_type') ? mime_content_type($_FILES["task_file"]["tmp_name"]) : 'application/pdf';
 
     // Allow only PDF uploads
-    if ($file_type !== "pdf") {
+    if ($file_type !== "pdf" || $mime_type !== "application/pdf") {
         header("Location: tasks_student.php?error=Only PDF files are allowed.");
         exit();
     }

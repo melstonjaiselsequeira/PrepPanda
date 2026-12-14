@@ -10,7 +10,7 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] != 'teacher') {
 $teacher_id = $_SESSION['user_id'];
 
 // Fetch teacher's group ID
-$group_query = $conn->prepare("SELECT id FROM groups WHERE teacher_id = ?");
+$group_query = $conn->prepare("SELECT id FROM `groups` WHERE teacher_id = ?");
 $group_query->bind_param("i", $teacher_id);
 $group_query->execute();
 $group_result = $group_query->get_result();
@@ -73,7 +73,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $result = $student_query->get_result();
 
                 while ($row = $result->fetch_assoc()) {
-                    echo "<option value='{$row['id']}'>{$row['name']}</option>";
+                    echo "<option value='" . (int)$row['id'] . "'>" . htmlspecialchars($row['name']) . "</option>";
                 }
                 ?>
             </select>
