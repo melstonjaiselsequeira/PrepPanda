@@ -38,8 +38,9 @@ $tasks_result = $tasks_stmt->get_result();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manage Tasks — PrepPanda</title>
-    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <title>Manage Tasks &mdash; PrepPanda</title>
+    <link rel="icon" type="image/png" href="assets/images/Logo.png">
+    <link rel="stylesheet" href="assets/css/dashboard.css?v=2.1">
 </head>
 <body>
     <?php include 'includes/header.php'; ?>

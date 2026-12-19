@@ -8,8 +8,9 @@ if (session_status() === PHP_SESSION_NONE) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About — PrepPanda</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <title>About &mdash; PrepPanda</title>
+    <link rel="icon" type="image/png" href="assets/images/Logo.png">
+    <link rel="stylesheet" href="assets/css/style.css?v=2.1">
 </head>
 <body>
     <?php include 'includes/header.php'; ?>

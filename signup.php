@@ -8,8 +8,9 @@ if (session_status() === PHP_SESSION_NONE) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Account — PrepPanda</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <title>Create Account &mdash; PrepPanda</title>
+    <link rel="icon" type="image/png" href="assets/images/Logo.png">
+    <link rel="stylesheet" href="assets/css/style.css?v=2.1">
 </head>
 <body>
     <?php include 'includes/header.php'; ?>
@@ -57,8 +58,8 @@ if (session_status() === PHP_SESSION_NONE) {
                 <div class="field">
                     <label for="role">Account Role</label>
                     <select id="role" name="role" required>
-                        <option value="student">Student — Join a study group</option>
-                        <option value="teacher">Teacher — Create &amp; manage a group</option>
+                        <option value="student">Student &mdash; Join a study group</option>
+                        <option value="teacher">Teacher &mdash; Create &amp; manage a group</option>
                     </select>
                 </div>
 

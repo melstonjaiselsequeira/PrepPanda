@@ -65,4 +65,4 @@ $footerDash = ($footerRole === 'teacher') ? 'dashboard_teacher.php' : 'dashboard
         </div>
     </div>
 </footer>
-<script defer src="assets/js/app.js"></script>
+<script defer src="assets/js/app.js?v=2.0"></script>

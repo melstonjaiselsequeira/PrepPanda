@@ -1,4 +1,4 @@
-/* PrepPanda UI Interactions — Theme Toggle, Mobile Drawer, Bento Spotlight, Copy Code, Password Toggle */
+/* PrepPanda UI Interactions - Theme Toggle, Mobile Drawer, Bento Spotlight, Copy Code, Password Toggle */
 (function () {
   const THEME_KEY = 'preppanda-theme';
 

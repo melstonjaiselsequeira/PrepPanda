@@ -10,12 +10,13 @@ $dashboardHref = (($_SESSION['role'] ?? '') === 'teacher') ? 'dashboard_teacher.
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PrepPanda — Your Smart Study Companion</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <title>PrepPanda &mdash; Your Smart Study Companion</title>
+    <link rel="icon" type="image/png" href="assets/images/Logo.png">
+    <link rel="stylesheet" href="assets/css/style.css?v=2.1">
 </head>
 <body>
     <div class="announcement-bar">
-        <span>PrepPanda Workspace · Organize tasks, notes, and timetables in one place</span>
+        <span>PrepPanda Workspace &middot; Organize tasks, notes, and timetables in one place</span>
         <span class="announcement-code">STUDENTS &amp; TEACHERS</span>
     </div>
 
@@ -27,7 +28,7 @@ $dashboardHref = (($_SESSION['role'] ?? '') === 'teacher') ? 'dashboard_teacher.
             <div class="hero-inner">
                 <div class="eyebrow-pill">
                     <span class="eyebrow-dot" aria-hidden="true"></span>
-                    <span>Smart Study Companion · Built for Classrooms</span>
+                    <span>Smart Study Companion &middot; Built for Classrooms</span>
                 </div>
 
                 <h1 class="hero-title">
@@ -68,7 +69,7 @@ $dashboardHref = (($_SESSION['role'] ?? '') === 'teacher') ? 'dashboard_teacher.
                 <div>
                     <h2 class="section-heading">Everything you need <span class="heading-light">in one layer</span></h2>
                 </div>
-                <p class="section-sub">Purpose-built tools for daily coursework—clean interfaces for students and fast review workflows for teachers.</p>
+                <p class="section-sub">Purpose-built tools for daily coursework&mdash;clean interfaces for students and fast review workflows for teachers.</p>
             </div>
 
             <div class="showcase-grid">
@@ -80,7 +81,7 @@ $dashboardHref = (($_SESSION['role'] ?? '') === 'teacher') ? 'dashboard_teacher.
                         </div>
                         <div class="mini-ui-rows">
                             <div class="mini-row">
-                                <span><strong>Algorithms Lab 04</strong> · CS</span>
+                                <span><strong>Algorithms Lab 04</strong> &middot; CS</span>
                                 <span class="completed">Submitted</span>
                             </div>
                             <div class="mini-row">
@@ -128,12 +129,12 @@ $dashboardHref = (($_SESSION['role'] ?? '') === 'teacher') ? 'dashboard_teacher.
                         </div>
                         <div class="mini-ui-rows">
                             <div class="mini-row">
-                                <span><strong>Monday</strong> · Physics</span>
-                                <span class="mono" style="font-size:0.72rem;">09:00 – 10:30</span>
+                                <span><strong>Monday</strong> &middot; Physics</span>
+                                <span class="mono" style="font-size:0.72rem;">09:00 &ndash; 10:30</span>
                             </div>
                             <div class="mini-row">
-                                <span><strong>Wednesday</strong> · Data Structures</span>
-                                <span class="mono" style="font-size:0.72rem;">14:00 – 15:30</span>
+                                <span><strong>Wednesday</strong> &middot; Data Structures</span>
+                                <span class="mono" style="font-size:0.72rem;">14:00 &ndash; 15:30</span>
                             </div>
                         </div>
                     </div>
