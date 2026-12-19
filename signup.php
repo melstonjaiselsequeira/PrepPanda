@@ -1,59 +1,76 @@
-<?php include 'includes/header.php'; ?>
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Signup</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account — PrepPanda</title>
     <link rel="stylesheet" href="assets/css/style.css">
-    <style>
-        .password-container {
-            position: relative;
-            display: flex;
-            align-items: center;
-            width: 100%;
-        }
-        .password-container input {
-            width: 100%;
-            padding-right: 40px; /* Space for the eye icon */
-        }
-        .toggle-password {
-            position: absolute;
-            right: 10px;
-            cursor: pointer;
-            font-size: 18px;
-            color: #666;
-            background: transparent;
-            border: none;
-            outline: none;
-        }
-    </style>
 </head>
 <body>
-    <div class="auth-container">
-        <h2>Sign Up</h2>
-        <form action="process_signup.php" method="POST">
-            <input type="text" name="name" placeholder="Full Name" required>
-            <input type="email" name="email" placeholder="Email" required>
-            <div class="password-container">
-                <input type="password" name="password" id="password" placeholder="Password" required minlength="8">
-                <span class="toggle-password" onclick="togglePassword()">👁</span>
+    <?php include 'includes/header.php'; ?>
+
+    <main class="auth-page">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <img src="assets/images/Logo.png" alt="PrepPanda Logo">
+                </div>
+                <h2>Create <span class="heading-light">account</span></h2>
+                <p>Join PrepPanda as a student or teacher in seconds.</p>
             </div>
-            <select name="role" required>
-                <option value="student">Student</option>
-                <option value="teacher">Teacher</option>
-            </select>
-            <button type="submit">Register</button>
-            <a href="login.php">Already have a account</a>
-        </form>
-    </div>
-    <script>
-        function togglePassword() {
-            var passwordField = document.getElementById("password");
-            if (passwordField.type === "password") {
-                passwordField.type = "text";
-            } else {
-                passwordField.type = "password";
-            }
-        }
-    </script>
+
+            <?php if (isset($_GET['error'])): ?>
+                <div class="error"><?= htmlspecialchars($_GET['error']) ?></div>
+            <?php elseif (isset($_GET['success'])): ?>
+                <div class="success"><?= htmlspecialchars($_GET['success']) ?></div>
+            <?php endif; ?>
+
+            <form action="process_signup.php" method="POST">
+                <div class="field">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Alex Morgan" autocomplete="name" required>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password (min. 8 characters)</label>
+                    <div class="password-container">
+                        <input type="password" name="password" id="password" placeholder="Create a strong password" autocomplete="new-password" required minlength="8">
+                        <button type="button" class="toggle-password" data-toggle-password="password" aria-label="Show password">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="role">Account Role</label>
+                    <select id="role" name="role" required>
+                        <option value="student">Student — Join a study group</option>
+                        <option value="teacher">Teacher — Create &amp; manage a group</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn auth-submit">Create Account &rarr;</button>
+            </form>
+
+            <div class="auth-footer">
+                Already have an account? <a href="login.php">Sign in</a>
+            </div>
+        </div>
+    </main>
+
+    <?php include 'includes/footer.php'; ?>
 </body>
 </html>

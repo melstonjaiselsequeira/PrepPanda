@@ -33,118 +33,170 @@ $tasks_stmt->bind_param("ii", $group_id, $teacher_id);
 $tasks_stmt->execute();
 $tasks_result = $tasks_stmt->get_result();
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Teacher Tasks</title>
+    <title>Manage Tasks — PrepPanda</title>
     <link rel="stylesheet" href="assets/css/dashboard.css">
 </head>
 <body>
     <?php include 'includes/header.php'; ?>
 
-    <div class="dash2">
-        <h2>Assign New Task</h2>
+    <main class="workspace-shell">
+        <section class="bento-card panel-card">
+            <div class="page-head">
+                <div>
+                    <span class="eyebrow-pill">
+                        <span class="eyebrow-dot" aria-hidden="true"></span>
+                        <span>Teacher Tasks</span>
+                    </span>
+                    <h2>Assign New <span class="heading-light">Task</span></h2>
+                </div>
+            </div>
 
-        <?php if (isset($_GET['success'])): ?>
-            <p class="success"><?= htmlspecialchars($_GET['success']) ?></p>
-        <?php elseif (isset($_GET['error'])): ?>
-            <p class="error"><?= htmlspecialchars($_GET['error']) ?></p>
-        <?php endif; ?>
+            <?php if (isset($_GET['success'])): ?>
+                <div class="success"><?= htmlspecialchars($_GET['success']) ?></div>
+            <?php elseif (isset($_GET['error'])): ?>
+                <div class="error"><?= htmlspecialchars($_GET['error']) ?></div>
+            <?php endif; ?>
 
-        <form action="process_task.php" method="POST">
-            <input type="hidden" name="group_id" value="<?= $group_id ?>">
+            <form action="process_task.php" method="POST">
+                <input type="hidden" name="group_id" value="<?= (int)$group_id ?>">
 
-            <label>Title:</label>
-            <input type="text" name="title" required>
+                <div class="form-grid-2">
+                    <div class="field">
+                        <label for="task_title">Title</label>
+                        <input type="text" id="task_title" name="title" placeholder="e.g. Data Structures Lab 3" required>
+                    </div>
 
-            <label>Description:</label>
-            <textarea name="description" required></textarea>
+                    <div class="field">
+                        <label for="task_subject">Subject</label>
+                        <input type="text" id="task_subject" name="subject" placeholder="e.g. Computer Science" required>
+                    </div>
 
-            <label>Subject:</label>
-            <input type="text" name="subject" required>
+                    <div class="field form-span-2">
+                        <label for="task_desc">Description</label>
+                        <textarea id="task_desc" name="description" placeholder="Outline requirements, format expectations, and grading criteria..." required></textarea>
+                    </div>
 
-            <label>Due Date:</label>
-            <input type="date" name="due_date" id="due_date" min="" required onfocus="this.min=new Date().toISOString().split('T')[0]">
+                    <div class="field">
+                        <label for="due_date">Due Date</label>
+                        <input type="date" name="due_date" id="due_date" min="" required onfocus="this.min=new Date().toISOString().split('T')[0]">
+                    </div>
 
+                    <div class="field" style="align-self:end;">
+                        <button type="submit" class="btn">Assign Task &rarr;</button>
+                    </div>
+                </div>
+            </form>
+        </section>
 
-            <button type="submit">Assign Task</button>
-            <br>
-        </form>
+        <section class="bento-card panel-card">
+            <div class="panel-header">
+                <h3>Assigned <span class="heading-light">Tasks &amp; Submissions</span></h3>
+                <span class="badge badge-accent"><?= (int)$tasks_result->num_rows ?> Published</span>
+            </div>
 
-        <h2>Assigned Tasks</h2>
-        <?php if ($tasks_result->num_rows > 0): ?>
-        <table>
-            <tr>
-                <th>Title</th>
-                <th>Subject</th>
-                <th>Due Date</th>
-                <th>Submissions</th>
-                <th>Actions</th>
-            </tr>
-            <?php while ($task = $tasks_result->fetch_assoc()): ?>
-            <tr>
-                <td><?= htmlspecialchars($task['title']) ?></td>
-                <td><?= htmlspecialchars($task['subject']) ?></td>
-                <td><?= htmlspecialchars($task['due_date']) ?></td>
-                <td>
-                    <?php
-                    // Fetch submissions for this task, including student_id
-                    $submission_stmt = $conn->prepare("
-                        SELECT ts.id AS submission_id, ts.file_path, ts.status, ts.feedback, 
-                               u.name AS student_name, ts.student_id
-                        FROM task_submissions ts
-                        JOIN users u ON ts.student_id = u.id
-                        WHERE ts.task_id = ?
-                    ");
-                    $submission_stmt->bind_param("i", $task['id']);
-                    $submission_stmt->execute();
-                    $submissions_result = $submission_stmt->get_result();
+            <?php if ($tasks_result->num_rows > 0): ?>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Task</th>
+                            <th>Subject</th>
+                            <th>Due Date</th>
+                            <th>Submissions &amp; Feedback</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    <?php while ($task = $tasks_result->fetch_assoc()): ?>
+                        <tr>
+                            <td>
+                                <strong style="color:var(--ink);display:block;margin-bottom:3px;"><?= htmlspecialchars($task['title']) ?></strong>
+                                <span style="font-size:0.84rem;color:var(--muted);"><?= htmlspecialchars($task['description'] ?? '') ?></span>
+                            </td>
+                            <td>
+                                <span class="badge badge-accent"><?= htmlspecialchars($task['subject']) ?></span>
+                            </td>
+                            <td>
+                                <span class="time-pill"><?= htmlspecialchars($task['due_date']) ?></span>
+                            </td>
+                            <td>
+                                <div class="submission-stack">
+                                <?php
+                                $submission_stmt = $conn->prepare("
+                                    SELECT ts.id AS submission_id, ts.file_path, ts.status, ts.feedback, 
+                                           u.name AS student_name, ts.student_id
+                                    FROM task_submissions ts
+                                    JOIN users u ON ts.student_id = u.id
+                                    WHERE ts.task_id = ?
+                                ");
+                                $submission_stmt->bind_param("i", $task['id']);
+                                $submission_stmt->execute();
+                                $submissions_result = $submission_stmt->get_result();
 
-                    if ($submissions_result->num_rows > 0):
-                        while ($submission = $submissions_result->fetch_assoc()):
-                    ?>
-                        <p>
-                            <strong><?= htmlspecialchars($submission['student_name']) ?>:</strong>
-                            <?php if (!empty($submission['file_path'])): ?>
-                                <a href="<?= htmlspecialchars($submission['file_path']) ?>" target="_blank">View File</a>
-                            <?php else: ?>
-                                <span class="pending">Not Uploaded</span>
-                            <?php endif; ?>
-                            - <?= ($submission['status'] === 'completed') ? '<span class="completed">Completed</span>' : '<span class="pending">Pending</span>' ?>
-                        </p>
+                                if ($submissions_result->num_rows > 0):
+                                    while ($submission = $submissions_result->fetch_assoc()):
+                                ?>
+                                    <div class="submission-item">
+                                        <div class="submission-item-head">
+                                            <strong><?= htmlspecialchars($submission['student_name']) ?></strong>
+                                            <div class="action-group">
+                                                <?php if (!empty($submission['file_path'])): ?>
+                                                    <a href="<?= htmlspecialchars($submission['file_path']) ?>" target="_blank" class="file-link">View File &nearr;</a>
+                                                <?php else: ?>
+                                                    <span class="pending">Not Uploaded</span>
+                                                <?php endif; ?>
+                                                <?= ($submission['status'] === 'completed') ? '<span class="completed">Completed</span>' : '<span class="pending">Pending</span>' ?>
+                                            </div>
+                                        </div>
 
-                        <!-- Feedback Form with Student ID -->
-                        <form action="give_feedback.php" method="POST">
-                            <input type="hidden" name="submission_id" value="<?= $submission['submission_id'] ?>">
-                            <input type="hidden" name="student_id" value="<?= $submission['student_id'] ?>"> <!-- Pass Student ID -->
-                            <textarea name="feedback" placeholder="Enter feedback here"><?= htmlspecialchars($submission['feedback'] ?? '') ?></textarea>
-                            <button type="submit">Submit Feedback</button>
-                        </form>
+                                        <form action="give_feedback.php" method="POST" class="submission-feedback-form">
+                                            <input type="hidden" name="submission_id" value="<?= (int)$submission['submission_id'] ?>">
+                                            <input type="hidden" name="student_id" value="<?= (int)$submission['student_id'] ?>">
+                                            <textarea name="feedback" placeholder="Enter feedback for this student..."><?= htmlspecialchars($submission['feedback'] ?? '') ?></textarea>
+                                            <div>
+                                                <button type="submit" class="btn btn-secondary btn-sm">Save Feedback</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                <?php endwhile; else: ?>
+                                    <span class="pending">No Submissions Yet</span>
+                                <?php endif; ?>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="action-group">
+                                    <a href="edit_task.php?task_id=<?= (int)$task['id'] ?>" class="btn btn-secondary btn-sm">Edit</a>
+                                    <form action="delete_task.php" method="POST">
+                                        <input type="hidden" name="task_id" value="<?= (int)$task['id'] ?>">
+                                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this task?');">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    <?php endwhile; ?>
+                    </tbody>
+                </table>
+            </div>
+            <?php else: ?>
+                <div class="empty-state">
+                    <div class="empty-state-icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 11l3 3L22 4"></path>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                        </svg>
+                    </div>
+                    <h3>No tasks assigned yet</h3>
+                    <p>Use the form above to publish your first assignment to your group.</p>
+                </div>
+            <?php endif; ?>
+        </section>
+    </main>
 
-                    <?php endwhile; else: ?>
-                        <span class="pending">No Submissions Yet</span>
-                    <?php endif; ?>
-                </td>
-                <td>
-                    <a href="edit_task.php?task_id=<?= (int)$task['id'] ?>" class="btn">Edit</a>
-                    <form action="delete_task.php" method="POST" style="margin-top:8px;">
-                        <input type="hidden" name="task_id" value="<?= (int)$task['id'] ?>">
-                        <button type="submit" onclick="return confirm('Are you sure you want to delete this task?');">Delete</button>
-                    </form>
-                </td>
-            </tr>
-            <?php endwhile; ?>
-        </table>
-        <?php else: ?>
-            <p>No tasks have been assigned yet.</p>
-        <?php endif; ?>
-    </div>
-
-    <footer>
-        <p>&copy; 2025 StudyPlanner. All Rights Reserved.</p>
-    </footer>
+    <?php include 'includes/footer.php'; ?>
 </body>
 </html>

@@ -1,1 +1,1 @@
-// PrepPanda front-end scripts can be added here.
+// Legacy entry point kept for compatibility; core interactions live in assets/js/app.js.

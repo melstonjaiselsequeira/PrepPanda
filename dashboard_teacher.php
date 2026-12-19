@@ -53,77 +53,146 @@ if ($group) {
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Teacher Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard — PrepPanda</title>
     <link rel="stylesheet" href="assets/css/dashboard.css">
-    <style>
-        .group-box {
-            border: 2px solid #4CAF50;
-            padding: 10px;
-            width: fit-content;
-            margin: 10px 0;
-            background-color: #f9f9f9;
-            text-align: center;
-            border-radius: 8px;
-            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
-        }
-        .group-box h4 {
-            margin: 5px 0;
-            color: #333;
-        }
-        .group-box p {
-            font-size: 16px;
-            font-weight: bold;
-            color: #4CAF50;
-        }
-        .group-student-count{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:18px;padding:16px 20px;border:1px solid #b6c3f5;border-radius:14px;background:linear-gradient(120deg,#b8d9ff,#d1c1ff);}
-        .group-student-count-label{font-weight:700;color:#28356f}
-        .group-student-count strong{font:800 2rem Manrope,'DM Sans',sans-serif;color:#514fe0}
-    </style>
 </head>
 <body>
     <?php include 'includes/header.php'; ?>
 
-    <div class="dashboard1">
-        <h2>Welcome, <?= htmlspecialchars($u) ?></h2>
-        <a href="tasks_teacher.php" class="btn">Manage Tasks</a>
-        <a href="notes_teacher.php" class="btn">Manage Notes</a>
-    </div>
-
-    <div class="stats-container">
-        <div class="stat-box">
-            <h3>Total Tasks Assigned</h3>
-            <p><?= $total_tasks ?></p>
-        </div>
-        <div class="stat-box">
-            <h3>Total Notes Uploaded</h3>
-            <p><?= $total_notes ?></p>
-        </div>
-    </div>
-
-    <h3>Your Group</h3>
-    <?php if ($group): ?>
-        <div class="group-details">
-            <p><strong>Group Name:</strong> <?= htmlspecialchars($group['group_name']) ?></p>
-            <p><strong>Group Code:</strong> <b><?= htmlspecialchars($group['group_code']) ?></b> (Share this with students)</p>
-            <div class="group-student-count">
-                <span class="group-student-count-label">Total Students Joined</span>
-                <strong><?= $total_students ?></strong>
+    <main class="workspace-shell">
+        <section class="bento-card workspace-hero">
+            <div class="workspace-hero-text">
+                <div>
+                    <span class="eyebrow-pill">
+                        <span class="eyebrow-dot" aria-hidden="true"></span>
+                        <span>Teacher Command Hub</span>
+                    </span>
+                </div>
+                <h2>Welcome back, <span class="heading-light"><?= htmlspecialchars($u) ?></span></h2>
+                <div class="workspace-hero-meta">
+                    <?php if ($group): ?>
+                        <span class="badge badge-accent"><?= htmlspecialchars($group['group_name']) ?></span>
+                        <span class="badge badge-ice mono">Code: <?= htmlspecialchars($group['group_code']) ?></span>
+                    <?php else: ?>
+                        <span class="badge-pending">No Group Created</span>
+                    <?php endif; ?>
+                </div>
             </div>
-        </div>
-    <?php else: ?>
-        <p>You haven't created a group yet. <a href="create_group.php">Create Now</a></p>
-    <?php endif; ?>
 
-    <h3>About PrepPanda</h3>
-    <p>PrepPanda is an online platform designed to help students and teachers manage academic tasks efficiently. 
-       It provides a structured way to assign, track, and complete tasks, ensuring better study organization.</p>
-    
-    <a href="https://t3.ftcdn.net/jpg/06/77/45/84/360_F_677458404_JJXZRTt9DyzdcpQwNWyQGKQHojBu8U4G.jpg">Follow us on</a>
+            <div class="workspace-actions">
+                <a href="tasks_teacher.php" class="btn">Manage Tasks &rarr;</a>
+                <a href="notes_teacher.php" class="btn btn-secondary">Manage Notes</a>
+            </div>
+        </section>
 
-    <br>
+        <section class="stats-container">
+            <article class="bento-card stat-box">
+                <div class="stat-top">
+                    <h3>Tasks Assigned</h3>
+                    <span class="stat-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 11l3 3L22 4"></path>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                        </svg>
+                    </span>
+                </div>
+                <div class="stat-value-row">
+                    <span class="stat-value"><?= (int)$total_tasks ?></span>
+                    <a href="tasks_teacher.php" class="stat-link">Manage &rarr;</a>
+                </div>
+            </article>
 
-    <footer>
-        <p>&copy; 2025 StudyPlanner. All Rights Reserved.</p>
-    </footer>
+            <article class="bento-card stat-box stat-sky">
+                <div class="stat-top">
+                    <h3>Notes Uploaded</h3>
+                    <span class="stat-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                    </span>
+                </div>
+                <div class="stat-value-row">
+                    <span class="stat-value"><?= (int)$total_notes ?></span>
+                    <a href="notes_teacher.php" class="stat-link">Upload &rarr;</a>
+                </div>
+            </article>
+
+            <article class="bento-card stat-box stat-emerald">
+                <div class="stat-top">
+                    <h3>Students Joined</h3>
+                    <span class="stat-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </span>
+                </div>
+                <div class="stat-value-row">
+                    <span class="stat-value"><?= (int)$total_students ?></span>
+                    <span class="stat-link">In cohort</span>
+                </div>
+            </article>
+        </section>
+
+        <section class="bento-two-col">
+            <article class="bento-card panel-card">
+                <div class="panel-header">
+                    <h3>Your Classroom <span class="heading-light">Group</span></h3>
+                    <?php if ($group): ?>
+                        <span class="badge-completed">Active</span>
+                    <?php endif; ?>
+                </div>
+
+                <?php if ($group): ?>
+                    <div class="group-code-box">
+                        <div>
+                            <span class="group-code-label">Shareable Join Code</span>
+                            <span class="group-code-value"><?= htmlspecialchars($group['group_code']) ?></span>
+                        </div>
+                        <button type="button" class="btn btn-secondary btn-sm" data-copy-text="<?= htmlspecialchars($group['group_code']) ?>">
+                            Copy Code
+                        </button>
+                    </div>
+
+                    <div class="group-meta-row">
+                        <div class="meta-tile">
+                            <span>Group Name</span>
+                            <strong><?= htmlspecialchars($group['group_name']) ?></strong>
+                        </div>
+                        <div class="meta-tile">
+                            <span>Enrolled Students</span>
+                            <strong><?= (int)$total_students ?> Student<?= $total_students === 1 ? '' : 's' ?></strong>
+                        </div>
+                    </div>
+                <?php else: ?>
+                    <p>You haven't created a group yet. Create one to generate a shareable join code for your students.</p>
+                    <div>
+                        <a href="create_group.php" class="btn">Create Group Now &rarr;</a>
+                    </div>
+                <?php endif; ?>
+            </article>
+
+            <article class="bento-card panel-card">
+                <div class="panel-header">
+                    <h3>About <span class="heading-light">PrepPanda</span></h3>
+                    <span class="badge badge-accent">Educator Tools</span>
+                </div>
+                <p>Assign structured coursework with due dates, review student PDF submissions directly inside your task queue, and distribute course notes in seconds.</p>
+                <div class="workspace-actions" style="margin-top:auto;">
+                    <a href="profile.php" class="btn btn-secondary btn-sm">Profile Settings</a>
+                    <a href="about.php" class="btn btn-ghost btn-sm">About Platform &rarr;</a>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <?php include 'includes/footer.php'; ?>
 </body>
 </html>

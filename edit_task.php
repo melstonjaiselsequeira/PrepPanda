@@ -43,29 +43,54 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Edit Task</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Task — PrepPanda</title>
     <link rel="stylesheet" href="assets/css/dashboard.css">
 </head>
 <body>
     <?php include 'includes/header.php'; ?>
-    <div class="dashboard">
-        <h2>Edit Task</h2>
-        <form action="edit_task.php?task_id=<?= $task_id; ?>" method="POST">
-            <label for="title">Title:</label>
-            <input type="text" name="title" value="<?= htmlspecialchars($task['title']); ?>" required>
 
-            <label for="description">Description:</label>
-            <textarea name="description" required><?= htmlspecialchars($task['description']); ?></textarea>
+    <main class="workspace-shell">
+        <section class="bento-card panel-card" style="max-width:720px;margin:0 auto;width:100%;">
+            <div class="page-head">
+                <div>
+                    <span class="eyebrow-pill">
+                        <span class="eyebrow-dot" aria-hidden="true"></span>
+                        <span>Task Editor</span>
+                    </span>
+                    <h2>Edit <span class="heading-light">Task</span></h2>
+                </div>
+                <a href="tasks_teacher.php" class="btn btn-secondary btn-sm">&larr; Back to Tasks</a>
+            </div>
 
-            <label for="due_date">Due Date:</label>
-            <input type="date" name="due_date" value="<?= htmlspecialchars($task['due_date']); ?>" required>
+            <form action="edit_task.php?task_id=<?= $task_id; ?>" method="POST">
+                <div class="field">
+                    <label for="title">Title</label>
+                    <input type="text" id="title" name="title" value="<?= htmlspecialchars($task['title']); ?>" required>
+                </div>
 
-            <button type="submit">Update Task</button>
-        </form>
-    </div>
+                <div class="field">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" required><?= htmlspecialchars($task['description']); ?></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="due_date">Due Date</label>
+                    <input type="date" id="due_date" name="due_date" value="<?= htmlspecialchars($task['due_date']); ?>" required>
+                </div>
+
+                <div class="profile-actions-row">
+                    <a href="tasks_teacher.php" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn">Update Task &rarr;</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <?php include 'includes/footer.php'; ?>
 </body>
 </html>

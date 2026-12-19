@@ -51,29 +51,67 @@ if (!$entry) {
     exit();
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Edit Timetable</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Timetable — PrepPanda</title>
     <link rel="stylesheet" href="assets/css/dashboard.css">
 </head>
 <body>
     <?php include 'includes/header.php'; ?>
-    <div class="dashboard">
-        <h2>Edit Timetable</h2>
-        <form action="edit_timetable.php" method="POST">
-            <input type="hidden" name="id" value="<?= (int)$entry['id'] ?>">
-            <select name="day" required>
-                <?php foreach (['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'] as $d): ?>
-                    <option value="<?= $d ?>" <?= ($entry['day'] === $d) ? 'selected' : '' ?>><?= $d ?></option>
-                <?php endforeach; ?>
-            </select>
-            <input type="text" name="subject" value="<?= htmlspecialchars($entry['subject']) ?>" required>
-            <input type="time" name="start_time" value="<?= htmlspecialchars($entry['start_time']) ?>" required>
-            <input type="time" name="end_time" value="<?= htmlspecialchars($entry['end_time']) ?>" required>
-            <button type="submit">Update</button>
-        </form>
-    </div>
+
+    <main class="workspace-shell">
+        <section class="bento-card panel-card" style="max-width:720px;margin:0 auto;width:100%;">
+            <div class="page-head">
+                <div>
+                    <span class="eyebrow-pill">
+                        <span class="eyebrow-dot" aria-hidden="true"></span>
+                        <span>Schedule Editor</span>
+                    </span>
+                    <h2>Edit <span class="heading-light">Timetable Slot</span></h2>
+                </div>
+                <a href="timetable.php" class="btn btn-secondary btn-sm">&larr; Back to Timetable</a>
+            </div>
+
+            <form action="edit_timetable.php" method="POST">
+                <input type="hidden" name="id" value="<?= (int)$entry['id'] ?>">
+
+                <div class="form-grid-2">
+                    <div class="field">
+                        <label for="day">Day</label>
+                        <select id="day" name="day" required>
+                            <?php foreach (['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'] as $d): ?>
+                                <option value="<?= $d ?>" <?= ($entry['day'] === $d) ? 'selected' : '' ?>><?= $d ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" value="<?= htmlspecialchars($entry['subject']) ?>" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="start_time">Start Time</label>
+                        <input type="time" id="start_time" name="start_time" value="<?= htmlspecialchars($entry['start_time']) ?>" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="end_time">End Time</label>
+                        <input type="time" id="end_time" name="end_time" value="<?= htmlspecialchars($entry['end_time']) ?>" required>
+                    </div>
+                </div>
+
+                <div class="profile-actions-row">
+                    <a href="timetable.php" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn">Update Slot &rarr;</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <?php include 'includes/footer.php'; ?>
 </body>
 </html>

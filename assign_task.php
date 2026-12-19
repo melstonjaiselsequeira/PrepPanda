@@ -22,7 +22,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $description = trim($_POST['description']);
     $due_date = $_POST['due_date'];
 
-    // Ensure the student is in the teacher's group
     $student_check = $conn->prepare("SELECT id FROM users WHERE id = ? AND group_id = ? AND role = 'student'");
     $student_check->bind_param("ii", $student_id, $group);
     $student_check->execute();
@@ -45,50 +44,76 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Assign Task</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assign Task — PrepPanda</title>
     <link rel="stylesheet" href="assets/css/dashboard.css">
-    
 </head>
 <body>
     <?php include 'includes/header.php'; ?>
-    <div class="dashboard">
-        <h2>Assign Task</h2>
 
-        <?php if (isset($error_message)): ?>
-            <p style="color: red;"><?= htmlspecialchars($error_message); ?></p>
-        <?php endif; ?>
+    <main class="workspace-shell">
+        <section class="bento-card panel-card" style="max-width:720px;margin:0 auto;width:100%;">
+            <div class="page-head">
+                <div>
+                    <span class="eyebrow-pill">
+                        <span class="eyebrow-dot" aria-hidden="true"></span>
+                        <span>Direct Assignment</span>
+                    </span>
+                    <h2>Assign <span class="heading-light">Task</span></h2>
+                </div>
+                <a href="tasks_teacher.php" class="btn btn-secondary btn-sm">&larr; Back to Tasks</a>
+            </div>
 
-        <form action="assign_task.php" method="POST">
-            <label>Student:</label>
-            <select name="student_id" required>
-                <?php
-                // Fetch students only from the teacher's group
-                $student_query = $conn->prepare("SELECT id, name FROM users WHERE group_id = ? AND role = 'student'");
-                $student_query->bind_param("i", $group);
-                $student_query->execute();
-                $result = $student_query->get_result();
+            <?php if (isset($error_message)): ?>
+                <div class="error"><?= htmlspecialchars($error_message); ?></div>
+            <?php endif; ?>
 
-                while ($row = $result->fetch_assoc()) {
-                    echo "<option value='" . (int)$row['id'] . "'>" . htmlspecialchars($row['name']) . "</option>";
-                }
-                ?>
-            </select>
+            <form action="assign_task.php" method="POST">
+                <div class="form-grid-2">
+                    <div class="field">
+                        <label for="student_id">Student</label>
+                        <select id="student_id" name="student_id" required>
+                            <?php
+                            $student_query = $conn->prepare("SELECT id, name FROM users WHERE group_id = ? AND role = 'student'");
+                            $student_query->bind_param("i", $group);
+                            $student_query->execute();
+                            $result = $student_query->get_result();
 
-            <label>Title:</label>
-            <input type="text" name="title" required>
+                            while ($row = $result->fetch_assoc()) {
+                                echo "<option value='" . (int)$row['id'] . "'>" . htmlspecialchars($row['name']) . "</option>";
+                            }
+                            ?>
+                        </select>
+                    </div>
 
-            <label>Description:</label>
-            <textarea name="description" required></textarea>
+                    <div class="field">
+                        <label for="title">Title</label>
+                        <input type="text" id="title" name="title" placeholder="Task title" required>
+                    </div>
 
-            <label>Due Date:</label>
-            <input type="date" name="due_date" id="due_date" required>
-                
-            <button type="submit">Assign Task</button>
-        </form>
-    </div>
+                    <div class="field form-span-2">
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" placeholder="Task details" required></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label for="due_date">Due Date</label>
+                        <input type="date" name="due_date" id="due_date" required>
+                    </div>
+                </div>
+
+                <div class="profile-actions-row">
+                    <a href="tasks_teacher.php" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn">Assign Task &rarr;</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <?php include 'includes/footer.php'; ?>
 </body>
 </html>

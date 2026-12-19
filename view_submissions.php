@@ -56,30 +56,73 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submission_id'], $_PO
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>View Submissions</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Submissions — PrepPanda</title>
+    <link rel="stylesheet" href="assets/css/dashboard.css">
 </head>
 <body>
-    <h2>Task Submissions</h2>
+    <?php include 'includes/header.php'; ?>
 
-    <?php if ($group_id && $submissions_result->num_rows > 0): ?>
-        <ul>
-            <?php while ($submission = $submissions_result->fetch_assoc()): ?>
-                <li>
-                    <strong><?= htmlspecialchars($submission['student_name']) ?></strong> submitted 
-                    <strong><?= htmlspecialchars($submission['task_title']) ?></strong>
-                    <br>Submitted at: <?= $submission['submitted_at'] ?>
-                    <br><a href="<?= $submission['file_path'] ?>" target="_blank">View File</a>
+    <main class="workspace-shell">
+        <section class="bento-card panel-card">
+            <div class="page-head">
+                <div>
+                    <span class="eyebrow-pill">
+                        <span class="eyebrow-dot" aria-hidden="true"></span>
+                        <span>Review Queue</span>
+                    </span>
+                    <h2>Task <span class="heading-light">Submissions</span></h2>
+                </div>
+                <a href="tasks_teacher.php" class="btn btn-secondary btn-sm">&larr; Back to Tasks</a>
+            </div>
 
-                    <form action="view_submissions.php?task_id=<?= $task_id ?>" method="POST">
-                        <input type="hidden" name="submission_id" value="<?= $submission['id'] ?>">
-                        <textarea name="feedback" placeholder="Enter feedback..." required><?= htmlspecialchars($submission['feedback'] ?? '') ?></textarea>
-                        <button type="submit">Submit Feedback</button>
-                    </form>
-                </li>
-            <?php endwhile; ?>
-        </ul>
-    <?php else: ?>
-        <p>No submissions yet.</p>
-    <?php endif; ?>
+            <?php if (isset($_GET['success'])): ?>
+                <div class="success"><?= htmlspecialchars($_GET['success']) ?></div>
+            <?php elseif (isset($_GET['error'])): ?>
+                <div class="error"><?= htmlspecialchars($_GET['error']) ?></div>
+            <?php endif; ?>
+
+            <?php if ($group_id && $submissions_result->num_rows > 0): ?>
+                <div class="submission-stack">
+                    <?php while ($submission = $submissions_result->fetch_assoc()): ?>
+                        <article class="submission-item">
+                            <div class="submission-item-head">
+                                <div>
+                                    <strong><?= htmlspecialchars($submission['student_name']) ?></strong>
+                                    <span style="color:var(--muted);"> &middot; <?= htmlspecialchars($submission['task_title']) ?></span>
+                                </div>
+                                <div class="action-group">
+                                    <span class="time-pill"><?= htmlspecialchars($submission['submitted_at']) ?></span>
+                                    <a href="<?= htmlspecialchars($submission['file_path']) ?>" target="_blank" class="file-link">View File &nearr;</a>
+                                </div>
+                            </div>
+
+                            <form action="view_submissions.php?task_id=<?= (int)$task_id ?>" method="POST" class="submission-feedback-form">
+                                <input type="hidden" name="submission_id" value="<?= (int)$submission['id'] ?>">
+                                <textarea name="feedback" placeholder="Enter feedback for this submission..." required><?= htmlspecialchars($submission['feedback'] ?? '') ?></textarea>
+                                <div>
+                                    <button type="submit" class="btn btn-sm">Submit Feedback &rarr;</button>
+                                </div>
+                            </form>
+                        </article>
+                    <?php endwhile; ?>
+                </div>
+            <?php else: ?>
+                <div class="empty-state">
+                    <div class="empty-state-icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                        </svg>
+                    </div>
+                    <h3>No submissions yet</h3>
+                    <p>Student uploads for this assignment will appear here once submitted.</p>
+                </div>
+            <?php endif; ?>
+        </section>
+    </main>
+
+    <?php include 'includes/footer.php'; ?>
 </body>
 </html>

@@ -23,44 +23,71 @@ if ($group) {
     $query->execute();
     $result = $query->get_result();
 } else {
-    $result = false; // No group assigned, so no notes
+    $result = false;
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>View Notes</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes Library — PrepPanda</title>
     <link rel="stylesheet" href="assets/css/dashboard.css">
 </head>
 <body>
     <?php include 'includes/header.php'; ?>
-    
-    <div class="dashboard">
-        <h2>Available Notes</h2>
 
-        <?php if ($result && $result->num_rows > 0): ?>
-            <table>
-                <tr>
-                    <th>Title</th>
-                    <th>Uploaded At</th>
-                    <th>Download</th>
-                </tr>
-                <?php while ($row = $result->fetch_assoc()) : ?>
-                    <tr>
-                        <td><?= htmlspecialchars($row['title']); ?></td>
-                        <td><?= date("d M Y, h:i A", strtotime($row['uploaded_at'])); ?></td>
-                        <td><a href="<?= htmlspecialchars($row['file_path']); ?>" target="_blank" download>Download</a></td>
-                    </tr>
-                <?php endwhile; ?>
-            </table>
-        <?php else: ?>
-            <p>No notes are available for your group yet.</p>
-        <?php endif; ?>
-    </div>
+    <main class="workspace-shell">
+        <section class="bento-card panel-card">
+            <div class="page-head">
+                <div>
+                    <span class="eyebrow-pill">
+                        <span class="eyebrow-dot" aria-hidden="true"></span>
+                        <span>Study Library</span>
+                    </span>
+                    <h2>Available <span class="heading-light">Notes</span></h2>
+                </div>
+                <span class="badge badge-accent"><?= ($result) ? (int)$result->num_rows : 0 ?> Files</span>
+            </div>
 
-    <footer>
-        <p>&copy; 2025 StudyPlanner. All Rights Reserved.</p>
-    </footer>
+            <?php if ($result && $result->num_rows > 0): ?>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Uploaded At</th>
+                                <th>Resource</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        <?php while ($row = $result->fetch_assoc()) : ?>
+                            <tr>
+                                <td><strong style="color:var(--ink);"><?= htmlspecialchars($row['title']); ?></strong></td>
+                                <td><span class="time-pill"><?= date("d M Y, h:i A", strtotime($row['uploaded_at'])); ?></span></td>
+                                <td>
+                                    <a href="<?= htmlspecialchars($row['file_path']); ?>" target="_blank" download class="btn btn-secondary btn-sm">Download PDF &darr;</a>
+                                </td>
+                            </tr>
+                        <?php endwhile; ?>
+                        </tbody>
+                    </table>
+                </div>
+            <?php else: ?>
+                <div class="empty-state">
+                    <div class="empty-state-icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                        </svg>
+                    </div>
+                    <h3>No notes available yet</h3>
+                    <p>Study materials uploaded by your group's teacher will appear here for download.</p>
+                </div>
+            <?php endif; ?>
+        </section>
+    </main>
+
+    <?php include 'includes/footer.php'; ?>
 </body>
 </html>
